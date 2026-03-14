@@ -1,73 +1,104 @@
-# Welcome to your Lovable project
+# Cloud IAM Monitoring System  
 
-## Project info
+Cloud IAM Monitoring System is a platform designed to monitor and analyze Identity and Access Management (IAM) activities in cloud environments. The system simulates real-time IAM activity streams using bucket-based event grouping and stores monitoring data using Cloudflare cloud storage.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+The platform tracks authentication events, role usage, and access requests to help detect suspicious behavior and improve access visibility in cloud systems.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## Problem Statement
 
-**Use Lovable**
+Cloud platforms rely on IAM systems to control access to resources. However, without proper monitoring, IAM activities can lead to security risks such as:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- Unauthorized access to sensitive resources  
+- Privilege misuse or escalation  
+- Lack of visibility into user access patterns  
 
-Changes made via Lovable will be committed automatically to this repo.
+This project implements an IAM monitoring system that collects access events, groups them into monitoring buckets, and stores logs for analysis.
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Features
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Monitor IAM authentication and access events  
+- Simulated real-time monitoring using bucket-based event grouping  
+- Track role and permission usage  
+- Store IAM activity logs in cloud storage  
+- Analyze access patterns for suspicious behavior  
+- Web interface for monitoring IAM activity  
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## System Overview
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+The system records IAM-related activities including:
 
-# Step 3: Install the necessary dependencies.
-npm i
+- User login attempts  
+- Role and permission usage  
+- Access requests to protected resources  
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+Events are grouped into **time-based buckets** to simulate real-time monitoring behavior. These event buckets are stored in **Cloudflare storage**, allowing scalable log management and monitoring.
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## System Architecture
 
-**Use GitHub Codespaces**
+The system consists of three main components.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Frontend
+User interface for visualizing IAM monitoring data.
 
-## What technologies are used for this project?
+### Backend
+Processes authentication events, groups events into monitoring buckets, and records IAM logs.
 
-This project is built with:
+### Cloud Storage
+Cloudflare storage is used to store IAM monitoring data and event logs.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+---
 
-## How can I deploy this project?
+## Tech Stack
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+### Frontend
+- React  
+- TypeScript  
+- Tailwind CSS  
 
-## Can I connect a custom domain to my Lovable project?
+### Backend
+- Node.js  
+- Express.js  
 
-Yes, you can!
+### Cloud Infrastructure
+- Cloudflare (bucket-based storage for event logs)
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### Database
+- MySQL (for structured IAM data)
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+### Security Tools
+- JWT authentication  
+- Password hashing (bcrypt)
+
+---
+
+## Monitoring Model
+
+The system simulates real-time IAM monitoring using **bucket-based activity tracking**.
+
+IAM events are grouped into time intervals (buckets), enabling the system to analyze:
+
+- login frequency  
+- access request patterns  
+- unusual activity spikes  
+
+This approach is similar to how modern cloud platforms monitor IAM activity streams.
+
+---
+
+## Project Setup
+
+### Prerequisites
+
+- Node.js and npm installed  
+- MySQL installed and running  
+- Cloudflare account configured
+
+CREATE DATABASE iam_monitoring;
