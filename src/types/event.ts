@@ -1,4 +1,6 @@
 export type RiskLevel = "LOW" | "MEDIUM" | "HIGH";
+export type CloudProvider = "AWS" | "Azure" | "GCP";
+export type CloudRegion = string;
 
 export interface IAMEvent {
   user: string;
@@ -7,6 +9,10 @@ export interface IAMEvent {
   alerts: string[];
   time: string;
   id?: string;
+  cloudProvider?: CloudProvider;
+  region?: CloudRegion;
+  sourceIP?: string;
+  resourceId?: string;
 }
 
 export interface AnalysisResponse {
@@ -15,4 +21,8 @@ export interface AnalysisResponse {
   riskLevel: RiskLevel;
   alerts: string[];
   time: string;
+  cloudProvider?: CloudProvider;
+  region?: CloudRegion;
+  sourceIP?: string;
+  resourceId?: string;
 }

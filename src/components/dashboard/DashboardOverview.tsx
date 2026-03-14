@@ -1,6 +1,9 @@
 import { IAMEvent } from "@/types/event";
 import { StatsOverview } from "./StatsOverview";
 import { RiskBadge } from "./RiskBadge";
+import { SecurityScore } from "./SecurityScore";
+import { EventAnalytics } from "./EventAnalytics";
+import { ExportPanel } from "./ExportPanel";
 import { Shield, TrendingUp, Clock, Activity } from "lucide-react";
 
 interface DashboardOverviewProps {
@@ -106,6 +109,15 @@ export function DashboardOverview({ events }: DashboardOverviewProps) {
           )}
         </div>
       </div>
+
+      {/* Security Score */}
+      <SecurityScore events={events} />
+
+      {/* Event Analytics */}
+      <EventAnalytics events={events} />
+
+      {/* Export Panel */}
+      <ExportPanel events={events} />
 
       {/* System Status */}
       <div className="card-elevated p-6 bg-gradient-to-r from-primary/5 to-accent/5">

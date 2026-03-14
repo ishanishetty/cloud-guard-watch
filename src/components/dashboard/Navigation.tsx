@@ -1,4 +1,4 @@
-import { LayoutDashboard, Search, History, AlertTriangle } from "lucide-react";
+import { LayoutDashboard, Search, History, AlertTriangle, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface NavigationProps {
@@ -11,6 +11,7 @@ const tabs = [
   { id: "analyze", label: "Analyze Event", icon: Search },
   { id: "history", label: "Event History", icon: History },
   { id: "alerts", label: "Alerts", icon: AlertTriangle },
+  { id: "users", label: "User Activity", icon: Users },
 ];
 
 export function Navigation({ activeTab, onTabChange }: NavigationProps) {

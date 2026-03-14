@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Send, Code2, CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { API_URL, SAMPLE_EVENT } from "@/config/api";
 import { IAMEvent, AnalysisResponse } from "@/types/event";
 import { RiskBadge } from "./RiskBadge";
+import { BatchUpload } from "./BatchUpload";
 import { useToast } from "@/hooks/use-toast";
 
 interface AnalyzeEventProps {
@@ -147,8 +149,22 @@ export function AnalyzeEvent({ onEventAnalyzed }: AnalyzeEventProps) {
     setError(null);
   };
 
+  const handleBatchEvents = (events: IAMEvent[]) => {
+    events.forEach((event) => {
+      onEventAnalyzed(event);
+    });
+  };
+
   return (
-    <div className="grid lg:grid-cols-2 gap-6">
+    <div className="space-y-6">
+      <Tabs defaultValue="single" className="w-full">
+        <TabsList className="grid w-full max-w-md grid-cols-2">
+          <TabsTrigger value="single">Single Event</TabsTrigger>
+          <TabsTrigger value="batch">Batch Upload</TabsTrigger>
+        </TabsList>
+        
+        <TabsContent value="single" className="mt-6">
+          <div className="grid lg:grid-cols-2 gap-6">
       {/* Input Section */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
@@ -276,7 +292,14 @@ export function AnalyzeEvent({ onEventAnalyzed }: AnalyzeEventProps) {
             </p>
           </div>
         )}
-      </div>
+          </div>
+        </div>
+      </TabsContent>
+      
+      <TabsContent value="batch" className="mt-6">
+        <BatchUpload onEventsAnalyzed={handleBatchEvents} />
+      </TabsContent>
+    </Tabs>
     </div>
   );
 }
